@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Quiz Time</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#0b0d16;
+    --bg-panel:#151a2b;
+    --line:#2a3150;
+    --gold:#f4b740;
+    --text:#f5f3ea;
+    --text-dim:#9aa0b9;
+    --radius:20px;
+  }
+  *{box-sizing:border-box; margin:0; padding:0;}
+  body{
+    background:
+      radial-gradient(1200px 600px at 50% -10%, rgba(244,183,64,0.10), transparent 60%),
+      var(--bg);
+    color:var(--text);
+    font-family:'Inter',sans-serif;
+    min-height:100vh;
+    display:flex;
+    flex-direction:column;
+  }
+  main{
+    flex:1;
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    justify-content:center;
+    text-align:center;
+    padding:40px 24px;
+  }
+  h1{
+    font-family:'Baloo 2',sans-serif;
+    font-size:clamp(36px,7vw,64px);
+    color:var(--gold);
+    text-shadow:0 0 30px rgba(244,183,64,0.35);
+  }
+  .sub{ color:var(--text-dim); margin-top:10px; font-size:16px; }
+  .grid{
+    display:flex;
+    flex-wrap:wrap;
+    gap:20px;
+    justify-content:center;
+    margin-top:44px;
+    width:100%;
+    max-width:900px;
+  }
+  .quiz-btn{
+    flex:1 1 240px;
+    max-width:280px;
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    gap:8px;
+    padding:30px 24px;
+    background:var(--bg-panel);
+    border:2px solid var(--line);
+    border-radius:var(--radius);
+    color:var(--text);
+    text-decoration:none;
+    transition:transform .15s ease, border-color .15s ease, background .15s ease;
+  }
+  .quiz-btn:hover{
+    transform:translateY(-4px);
+    border-color:var(--gold);
+    background:rgba(244,183,64,0.08);
+  }
+  .quiz-btn .icon{ font-size:44px; }
+  .quiz-btn .name{ font-family:'Baloo 2',sans-serif; font-size:22px; font-weight:700; }
+  .quiz-btn .desc{ font-size:13px; color:var(--text-dim); }
+  footer{ text-align:center; color:var(--text-dim); font-size:12px; padding:14px; }
+</style>
+</head>
+<body>
+<main>
+  <h1>🏆 Quiz Time</h1>
+  <p class="sub">Scegli il quiz da giocare</p>
+  <div class="grid">
+    <a class="quiz-btn" href="storia/">
+      <span class="icon">🏛️</span>
+      <span class="name">Personaggi Storici</span>
+      <span class="desc">Storia, cinema e curiosità</span>
+    </a>
+    <a class="quiz-btn" href="titoli/">
+      <span class="icon">🎞️</span>
+      <span class="name">Titoli</span>
+      <span class="desc">Quiz sui titoli</span>
+    </a>
+    <a class="quiz-btn" href="animazione/">
+      <span class="icon">🎬</span>
+      <span class="name">Cinema d'Animazione</span>
+      <span class="desc">Disney, Pixar, Ghibli e altro</span>
+    </a>
+  </div>
+</main>
+<footer>Quiz Time</footer>
+</body>
+</html>
