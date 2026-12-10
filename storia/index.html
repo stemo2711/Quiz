@@ -327,22 +327,41 @@ function fbPath(key){
   const safe = key.replace(/[.#$\[\]]/g, '_');
   return `${FIREBASE_DB_URL}/quizdata/${safe}.json`;
 }
+const sleep = ms => new Promise(r => setTimeout(r, ms));
+
 async function getShared(key, fallback){
-  try{
-    const res = await fetch(fbPath(key));
-    if(!res.ok) return fallback;
-    const data = await res.json();
-    return (data === null || data === undefined) ? fallback : data;
-  }catch(e){ return fallback; }
+  let lastErr;
+  for(let attempt = 0; attempt < 3; attempt++){
+    try{
+      const res = await fetch(fbPath(key), {cache:'no-store'});
+      if(!res.ok) throw new Error('HTTP ' + res.status);
+      const data = await res.json();
+      return (data === null || data === undefined) ? fallback : data;
+    }catch(e){
+      lastErr = e;
+      await sleep(300 * (attempt + 1));
+    }
+  }
+  throw lastErr; // errore vero: il chiamante NON deve credere che il dato sia vuoto
 }
+
 async function setShared(key, value){
-  try{
-    await fetch(fbPath(key), {
-      method: 'PUT',
-      headers: {'Content-Type': 'application/json'},
-      body: JSON.stringify(value)
-    });
-  }catch(e){ console.error(e); }
+  let lastErr;
+  for(let attempt = 0; attempt < 3; attempt++){
+    try{
+      const res = await fetch(fbPath(key), {
+        method: 'PUT',
+        headers: {'Content-Type': 'application/json'},
+        body: JSON.stringify(value)
+      });
+      if(!res.ok) throw new Error('HTTP ' + res.status);
+      return;
+    }catch(e){
+      lastErr = e;
+      await sleep(300 * (attempt + 1));
+    }
+  }
+  throw lastErr;
 }
 async function deleteSharedPrefix(prefix){
   try{
@@ -571,6 +590,7 @@ function renderPresenterRoundIntro(state, scores){
 }
 
 async function resetGame(){
+  if(!confirm("Vuoi davvero azzerare la partita?")) return;
   await deleteSharedPrefix("answers:");
   await deleteSharedPrefix("grades:");
   await setScores({team1:0, team2:0});
