@@ -641,13 +641,11 @@ function renderPresenterLobby(scores){
     const btn = document.getElementById('start-btn');
     btn.disabled = true; btn.textContent = "Avvio...";
     try{
-      await setState({phase:"quiz-intro", roundIdx:0, questionIdx:0});
-      const check = await getState();
-      if(check.phase !== "round-intro") throw new Error("Lo stato non è stato salvato correttamente.");
+      await setState({phase:"round-intro", roundIdx:0, questionIdx:0});
       lastRenderedKey=""; renderPresenter();
     }catch(e){
       btn.disabled = false; btn.textContent = "Inizia quiz ▶";
-      alert("Non riesco ad avviare il quiz: " + e.message + "\n\nProva a riaprire questa pagina dall'anteprima artifact di Claude (non da un file scaricato).");
+      alert("Non riesco ad avviare il quiz: " + e.message);
     }
   };
   document.getElementById('reset-btn').onclick = async ()=>{
