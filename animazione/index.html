@@ -433,11 +433,12 @@ const ROUNDS = [
 // TODO: paste your Firebase Realtime Database URL here, e.g.
 // "https://quiz-storia-default-rtdb.europe-west1.firebasedatabase.app"
 const FIREBASE_DB_URL = "https://quiz-45b23-default-rtdb.europe-west1.firebasedatabase.app";
+const DATA_ROOT = "animazionedata";
 
 function fbPath(key){
   // Firebase REST paths can't contain '.', '#', '$', '[', ']' — sanitize keys
   const safe = key.replace(/[.#$\[\]]/g, '_');
-  return `${FIREBASE_DB_URL}/quizdata/${safe}.json`;
+  return `${FIREBASE_DB_URL}/${DATA_ROOT}/${safe}.json`;
 }
 const sleep = ms => new Promise(r => setTimeout(r, ms));
 
@@ -477,12 +478,12 @@ async function setShared(key, value){
 }
 async function deleteSharedPrefix(prefix){
   try{
-    const res = await fetch(`${FIREBASE_DB_URL}/quizdata.json`);
+    const res = await fetch(`${FIREBASE_DB_URL}/${DATA_ROOT}.json`);
     if(!res.ok) return;
     const all = await res.json();
     if(!all) return;
     const deletions = Object.keys(all).filter(k => k.startsWith(prefix.replace(/[.#$\[\]]/g,'_')))
-      .map(k => fetch(`${FIREBASE_DB_URL}/quizdata/${k}.json`, {method:'DELETE'}));
+      .map(k => fetch(`${FIREBASE_DB_URL}/${DATA_ROOT}/${k}.json`, {method:'DELETE'}));
     await Promise.all(deletions);
   }catch(e){ /* ignore */ }
 }
