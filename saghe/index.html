@@ -174,7 +174,7 @@
 </head>
 <body>
 <div id="app"></div>
-<footer class="credit">Quiz Time · Saghe Cinematografiche</footer>
+
 
 <script>
 /* ============================================================
@@ -244,7 +244,7 @@ const QUIZ = {
       image:"il-padrino.jpg",
       sagaAliases:["il padrino","padrino","the godfather","godfather"],
       characterAliases:["michael corleone","michael","corleone"],
-      actorAliases:["al pacino","pacino"]
+      actorAliases:["al pacino","pacino","alfredo pacino"]
     },
     {
       saga:"Il Signore degli Anelli", character:"Saruman", actor:"Christopher Lee",
@@ -258,13 +258,13 @@ const QUIZ = {
       image:"madagascar.jpg",
       sagaAliases:["madagascar"],
       characterAliases:["re julien","julien","king julien","re julian","julian"],
-      actorAliases:["sacha baron cohen","baron cohen","sacha cohen","borat"]
+      actorAliases:["sacha baron cohen","baron cohen","sacha cohen"]
     },
     {
       saga:"Pirati dei Caraibi", character:"Davy Jones", actor:"Bill Nighy",
       image:"pirati-caraibi.jpg",
       sagaAliases:["pirati dei caraibi","i pirati dei caraibi","pirates of the caribbean"],
-      characterAliases:["davy jones","davie jones","jones"],
+      characterAliases:["davy jones","davie jones"],
       actorAliases:["bill nighy","nighy"]
     },
     {
@@ -292,7 +292,7 @@ const QUIZ = {
       saga:"Indiana Jones", character:"Henry Jones", actor:"Sean Connery",
       image:"indiana-jones.jpg",
       sagaAliases:["indiana jones"],
-      characterAliases:["henry jones","henry jones senior","henry jones sr","professor jones","henry","papa di indiana jones"],
+      characterAliases:["henry jones","henry jones senior","henry jones sr","professor jones","henry"],
       actorAliases:["sean connery","connery"]
     }
   ]
@@ -346,7 +346,7 @@ function fuzzyMatch(input, aliases){
 const ROUNDS = [
   {key:"mc", title:"Domande a risposta multipla", rule:"+1 punto per risposta corretta, 0 per risposta sbagliata.", count: QUIZ.mc.length},
   {key:"assoc", title:"Associazioni saga - regista", rule:"+1 punto per ogni coppia corretta (max 10), 0 per ogni errore.", count:1},
-  {key:"images", title:"Immagini", rule:"Per ogni immagine indovinate saga, personaggio e attore: +1 per ogni parte giusta, -1 per ogni errore (da -3 a +3 a immagine).", count: QUIZ.images.length}
+  {key:"images", title:"Immagini", rule:"Per ogni immagine indovinate saga, personaggio e attore: +1 per ogni parte giusta, -1 per ogni errore, 0 se lasciata vuota (da -3 a +3 a immagine).", count: QUIZ.images.length}
 ];
 
 /* ============================================================
@@ -702,7 +702,9 @@ async function gradeAndReveal(state, round){
       if(ans[t]){
         grade[t] = {};
         IMG_FIELDS.forEach(f=>{
-          const ok = fuzzyMatch(ans[t][f.key], p[f.aliases]);
+          const given = (ans[t][f.key] || "").trim();
+          if(!given) return; // campo lasciato vuoto: 0 punti
+          const ok = fuzzyMatch(given, p[f.aliases]);
           grade[t][f.key] = ok ? 'correct' : 'wrong';
           scores[t] = (scores[t]||0) + (ok ? 1 : -1);
         });
@@ -1018,11 +1020,11 @@ async function renderTeamQuestion(state, shell){
       <div class="team-q">Di quale saga è? Chi è il personaggio e chi lo interpreta?</div>
       <img class="team-img" id="team-hist-img">
       <label class="team-label">Saga</label>
-      <input class="team-text-input" id="ans-saga" placeholder="Es: Il Padrino" autocomplete="off">
+      <input class="team-text-input" id="ans-saga" placeholder="Es: Fast & Furious" autocomplete="off">
       <label class="team-label">Personaggio</label>
-      <input class="team-text-input" id="ans-character" placeholder="Es: Michael Corleone" autocomplete="off">
+      <input class="team-text-input" id="ans-character" placeholder="Es: Dominic Toretto" autocomplete="off">
       <label class="team-label">Attore</label>
-      <input class="team-text-input" id="ans-actor" placeholder="Es: Al Pacino" autocomplete="off">
+      <input class="team-text-input" id="ans-actor" placeholder="Es: Vin Diesel" autocomplete="off">
       <button class="btn btn-primary" id="submit-btn" style="margin-top:16px;">Invia risposta</button>
     `);
     setLocalImg(document.getElementById('team-hist-img'), p.image);
