@@ -459,6 +459,15 @@ function startPolling(renderFn){
   pollTimer = setInterval(renderFn, 1200);
 }
 
+function goToRoleSelect(){
+  if(pollTimer){ clearInterval(pollTimer); pollTimer = null; }
+  ROLE = null;
+  lastRenderedKey = "";
+  teamLastKey = "";
+  teamInputActive = false;
+  renderRoleSelect();
+}
+
 /* ---------- ROLE SELECT SCREEN ---------- */
 function renderRoleSelect(){
   app.innerHTML = `
@@ -485,6 +494,7 @@ function renderRoleSelect(){
 async function renderPresenter(){
   const state = await getState();
   const scores = await getScores();
+  if(ROLE === null) return;
   const key = JSON.stringify(state)+JSON.stringify(scores);
   if(key === lastRenderedKey) return; // nothing changed, skip re-render (avoids flicker while presenter is mid-click)
   lastRenderedKey = key;
@@ -526,6 +536,7 @@ function renderPresenterLobby(scores){
           <button class="btn btn-primary" id="start-btn">Inizia quiz ▶</button>
           <button class="btn btn-ghost" id="reset-btn">Nuova partita (azzera tutto)</button>
         </div>
+        <a class="back-link" href="#" onclick="goToRoleSelect(); return false;" style="margin-top:0;">← Cambia ruolo</a>
       </div>
     </div>`;
   document.getElementById('start-btn').onclick = async ()=>{
@@ -900,6 +911,7 @@ function renderPresenterEnd(scores){
         </div>
         <div class="winner">${winner}</div>
         <div class="controls"><button class="btn btn-ghost" id="restart-btn">Nuova partita</button></div>
+        <div style="text-align:center;"><a class="back-link" href="#" onclick="goToRoleSelect(); return false;" style="margin-top:0;">← Cambia ruolo</a></div>
       </div>
     </div>`;
   document.getElementById('restart-btn').onclick = resetGame;
@@ -926,6 +938,7 @@ async function renderTeam(force){
   if(state.phase !== "question"){ teamInputActive = false; }
 
   const scores = await getScores();
+  if(ROLE === null) return;
   const teamKey = ROLE; // 'team1' | 'team2'
   const badgeClass = ROLE === 'team1' ? 't1' : 't2';
   const badgeLabel = ROLE === 'team1' ? '🔴 Squadra 1' : '🔵 Squadra 2';
@@ -938,7 +951,10 @@ async function renderTeam(force){
     </div>`;
 
   if(state.phase === "lobby"){
-    app.innerHTML = shell(`<div class="waiting">In attesa che l'host avvii il quiz<br><span class="dot"></span><span class="dot"></span><span class="dot"></span></div>`);
+    app.innerHTML = shell(`
+      <div class="waiting">In attesa che l'host avvii il quiz<br><span class="dot"></span><span class="dot"></span><span class="dot"></span></div>
+      <div style="text-align:center;"><a class="back-link" href="#" onclick="goToRoleSelect(); return false;" style="margin-top:0;">← Cambia ruolo</a></div>
+    `);
     return;
   }
   if(state.phase === "quiz-intro"){
@@ -972,7 +988,7 @@ async function renderTeam(force){
   }
   if(state.phase === "end"){
     const winner = scores.team1 === scores.team2 ? "Pareggio!" : (scores.team1 > scores.team2 ? "Ha vinto la Squadra 1! 🏆" : "Ha vinto la Squadra 2! 🏆");
-    app.innerHTML = shell(`<div class="waiting"><div class="team-q display" style="color:var(--gold);">Quiz terminato</div><p style="margin-top:10px; font-size:18px;">${winner}</p></div>`);
+    app.innerHTML = shell(`<div class="waiting"><div class="team-q display" style="color:var(--gold);">Quiz terminato</div><p style="margin-top:10px; font-size:18px;">${winner}</p></div><div style="text-align:center;"><a class="back-link" href="#" onclick="goToRoleSelect(); return false;" style="margin-top:0;">← Cambia ruolo</a></div>`);
     return;
   }
 }
