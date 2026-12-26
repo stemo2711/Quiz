@@ -257,31 +257,31 @@ const QUIZ = {
     {
       name:"Muhammad Ali", job:"Pugile",
       image:"muhammad-ali.jpg",
-      nameAliases:["muhammad ali","mohamed ali","muhammad alì","cassius clay","cassius marcellus clay","ali"],
+      nameAliases:["muhammad ali","mohamed ali","muhammad alì","cassius clay","cassius marcellus clay"],
       jobAliases:["pugile","boxeur","boxer","pugilato","campione di boxe","campione di pugilato"]
     },
     {
       name:"Mariah Carey", job:"Cantante",
       image:"mariah-carey.jpg",
-      nameAliases:["mariah carey","mariah","carey","maria carey"],
+      nameAliases:["mariah carey","maria carey"],
       jobAliases:["cantante","cantautrice","singer","cantante pop","popstar"]
     },
     {
       name:"George W. Bush", job:"Presidente",
       image:"george-bush.jpg",
-      nameAliases:["george w bush","george bush","bush","bush junior","george bush jr","george walker bush","george w. bush"],
+      nameAliases:["george w bush","george bush","bush junior","george bush jr","george walker bush","george w. bush"],
       jobAliases:["presidente","presidente degli stati uniti","presidente degli usa","presidente usa","president","ex presidente","politico"]
     },
     {
       name:"David Letterman", job:"Conduttore",
       image:"david-letterman.jpg",
-      nameAliases:["david letterman","letterman","dave letterman"],
+      nameAliases:["david letterman","dave letterman"],
       jobAliases:["conduttore","presentatore","conduttore tv","conduttore televisivo","presentatore tv","conduttore late show","talk show host","comico"]
     },
     {
       name:"Lindsey Vonn", job:"Sciatrice",
       image:"lindsey-vonn.jpg",
-      nameAliases:["lindsey vonn","lindsay vonn","vonn","lindsey","lindsay"],
+      nameAliases:["lindsey vonn","lindsay vonn"],
       jobAliases:["sciatrice","sciatore","sciatrice alpina","campionessa di sci","atleta di sci"]
     },
     {
@@ -293,25 +293,25 @@ const QUIZ = {
     {
       name:"Kareem Abdul-Jabbar", job:"Cestista",
       image:"kareem-abdul-jabbar.jpg",
-      nameAliases:["kareem abdul jabbar","kareem abdul-jabbar","abdul jabbar","kareem","lew alcindor","alcindor"],
+      nameAliases:["kareem abdul jabbar","kareem abdul-jabbar","lew alcindor"],
       jobAliases:["cestista","giocatore di basket","giocatore di pallacanestro","giocatore nba","cestista nba","basket","giocatore di basket nba"]
     },
     {
       name:"Mickey Rourke", job:"Attore",
       image:"mickey-rourke.jpg",
-      nameAliases:["mickey rourke","rourke","micky rourke","mickey rork"],
+      nameAliases:["mickey rourke","micky rourke","mickey rork"],
       jobAliases:["attore","attore di hollywood","actor"]
     },
     {
       name:"Stephen King", job:"Scrittore",
       image:"stephen-king.jpg",
-      nameAliases:["stephen king","steven king","stephen","king","stefano king"],
+      nameAliases:["stephen king","steven king"],
       jobAliases:["scrittore","autore","romanziere","scrittore horror","scrittore di horror","writer","novelist","scrittore di romanzi horror"]
     },
     {
       name:"John Ford", job:"Regista",
       image:"john-ford.jpg",
-      nameAliases:["john ford","ford"],
+      nameAliases:["john ford"],
       jobAliases:["regista","director","regista western","regista di western","cineasta"]
     }
   ]
@@ -672,7 +672,7 @@ function renderPresenterQuestion(state, scores){
   } else if(round.key === "images"){
     bodyHTML = `
       <div class="qnum">IMMAGINE ${state.questionIdx+1} / ${round.count}</div>
-      <div class="qtext display">Chi è questo personaggio americano? Che mestiere fa?</div>
+      <div class="qtext display">Chi è questo personaggio americano (indicare nome e cognome)? Che mestiere fa?</div>
       <img class="qimg" id="hist-img">
     `;
   }
